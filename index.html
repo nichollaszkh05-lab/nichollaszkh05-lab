@@ -3,61 +3,95 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pegadinha: Alerta de Segurança</title>
+  <title>Central de Segurança — Simulação</title>
   <style>
-    * { box-sizing: border-box; }
+    :root { --accent:#1d4ed8; --danger:#dc2626; }
+    * { box-sizing:border-box; }
     body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 20px;
-      background: #f2f4f7;
-      color: #202124;
-      font-family: Arial, sans-serif;
+      margin:0; min-height:100vh; display:grid; place-items:center; padding:20px;
+      background:linear-gradient(135deg,#eef4ff,#f8fafc); color:#111827;
+      font-family:Arial,Helvetica,sans-serif;
     }
     .card {
-      width: min(500px, 100%);
-      padding: 32px;
-      text-align: center;
-      background: white;
-      border-radius: 12px;
-      border-top: 6px solid #1677ff;
-      box-shadow: 0 8px 24px rgba(0,0,0,.12);
+      width:min(520px,100%); background:white; border-radius:14px;
+      box-shadow:0 16px 48px rgba(15,23,42,.16); overflow:hidden;
+      border:1px solid #dbe3ef;
     }
-    .icon { font-size: 48px; }
-    h1 { font-size: 22px; }
-    p { color: #555; line-height: 1.5; }
-    button {
-      width: 100%;
-      margin-top: 16px;
-      padding: 14px;
-      border: 0;
-      border-radius: 8px;
-      background: #1677ff;
-      color: white;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
+    .topbar { padding:16px 22px; background:#16233a; color:white; }
+    .topbar strong { letter-spacing:.3px; }
+    .demo {
+      display:inline-block; margin-left:8px; padding:4px 8px; border-radius:999px;
+      background:#fbbf24; color:#3f2b00; font-size:11px; font-weight:bold;
     }
+    .content { padding:28px 30px 30px; text-align:center; }
+    .icon { width:74px;height:74px;margin:0 auto 16px;display:grid;place-items:center;
+      border-radius:50%;background:#edf4ff;font-size:38px; }
+    h1 { margin:0 0 10px;font-size:23px; }
+    p { margin:0 auto 20px;max-width:430px;line-height:1.55;color:#4b5563;font-size:14px; }
+    .panel { text-align:left;border:1px solid #e5e7eb;border-radius:9px;overflow:hidden;margin:18px 0; }
+    .row { display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px dashed #e5e7eb;font-size:13px; }
+    .row:last-child { border-bottom:0; }
+    .row span:first-child { color:#6b7280; }
+    .row span:last-child { font-weight:bold;text-align:right; }
+    button { width:100%;border:0;border-radius:8px;padding:14px;background:var(--accent);color:white;
+      font-weight:bold;font-size:15px;cursor:pointer; }
+    .progress { height:8px;margin:16px 0 8px;border-radius:999px;background:#edf0f4;overflow:hidden;display:none; }
+    .bar { height:100%;width:0;background:var(--danger);transition:width .12s linear; }
+    .time { display:none;color:var(--danger);font-weight:bold;font-size:18px;margin-top:10px; }
   </style>
 </head>
 <body>
-  <main class="card" id="card">
-    <div class="icon">🛡️</div>
-    <h1>Demonstração de Segurança</h1>
-    <p>Esta é uma página fictícia feita para uma pegadinha. Nenhuma conta, instituição ou transferência está sendo consultada.</p>
-    <button type="button" onclick="mostrarPegadinha()">Continuar</button>
+  <main class="card">
+    <div class="topbar"><strong>CENTRAL DE SEGURANÇA</strong><span class="demo">SIMULAÇÃO</span></div>
+    <section class="content" id="content">
+      <div class="icon">🛡️</div>
+      <h1>Verificação de atividade suspeita</h1>
+      <p>Nosso sistema detectou uma tentativa de sincronização em um dispositivo desconhecido. Esta página é apenas uma demonstração fictícia.</p>
+      <div class="panel">
+        <div class="row"><span>Protocolo</span><span>CSA-2026-8849</span></div>
+        <div class="row"><span>Nível</span><span>Atividade incomum</span></div>
+        <div class="row"><span>Status</span><span id="status">Aguardando verificação</span></div>
+      </div>
+      <button id="action" type="button">Iniciar verificação</button>
+      <div class="progress" id="progress"><div class="bar" id="bar"></div></div>
+      <div class="time" id="time">Tempo restante: <span id="seconds">15</span>s</div>
+    </section>
   </main>
 
   <script>
-    function mostrarPegadinha() {
-      document.getElementById('card').innerHTML = `
-        <div class="icon">😅</div>
-        <h1>CAIU NA DOS RAU7S</h1>
-        <p>Fica tranquilo, foi só uma pegadinha para testar o seu coração!</p>
-      `;
-    }
+    const action = document.getElementById('action');
+    action.addEventListener('click', () => {
+      action.disabled = true;
+      action.textContent = 'Verificando... aguarde';
+      document.getElementById('status').textContent = 'Verificação em andamento';
+      document.getElementById('progress').style.display = 'block';
+      document.getElementById('time').style.display = 'block';
+
+      let progress = 0;
+      let seconds = 15;
+      const bar = document.getElementById('bar');
+      const secondsSpan = document.getElementById('seconds');
+
+      const progressTimer = setInterval(() => {
+        progress = Math.min(progress + 2, 100);
+        bar.style.width = progress + '%';
+      }, 120);
+
+      const countdown = setInterval(() => {
+        seconds--;
+        secondsSpan.textContent = seconds;
+        if (seconds <= 0) {
+          clearInterval(progressTimer);
+          clearInterval(countdown);
+          document.getElementById('content').innerHTML = `
+            <div class="icon">😅</div>
+            <h1>CAIU NA DOS RAU7S</h1>
+            <p>Fica tranquilo: nada foi transferido, bloqueado ou alterado. Esta foi uma brincadeira fictícia!</p>
+            <button type="button" onclick="location.reload()">Jogar novamente</button>
+          `;
+        }
+      }, 1000);
+    });
   </script>
 </body>
 </html>
