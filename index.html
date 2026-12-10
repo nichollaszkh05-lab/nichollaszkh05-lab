@@ -3,95 +3,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Central de Segurança — Simulação</title>
+  <title>Terminal HAU7S</title>
   <style>
-    :root { --accent:#1d4ed8; --danger:#dc2626; }
-    * { box-sizing:border-box; }
-    body {
-      margin:0; min-height:100vh; display:grid; place-items:center; padding:20px;
-      background:linear-gradient(135deg,#eef4ff,#f8fafc); color:#111827;
-      font-family:Arial,Helvetica,sans-serif;
-    }
-    .card {
-      width:min(520px,100%); background:white; border-radius:14px;
-      box-shadow:0 16px 48px rgba(15,23,42,.16); overflow:hidden;
-      border:1px solid #dbe3ef;
-    }
-    .topbar { padding:16px 22px; background:#16233a; color:white; }
-    .topbar strong { letter-spacing:.3px; }
-    .demo {
-      display:inline-block; margin-left:8px; padding:4px 8px; border-radius:999px;
-      background:#fbbf24; color:#3f2b00; font-size:11px; font-weight:bold;
-    }
-    .content { padding:28px 30px 30px; text-align:center; }
-    .icon { width:74px;height:74px;margin:0 auto 16px;display:grid;place-items:center;
-      border-radius:50%;background:#edf4ff;font-size:38px; }
-    h1 { margin:0 0 10px;font-size:23px; }
-    p { margin:0 auto 20px;max-width:430px;line-height:1.55;color:#4b5563;font-size:14px; }
-    .panel { text-align:left;border:1px solid #e5e7eb;border-radius:9px;overflow:hidden;margin:18px 0; }
-    .row { display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px dashed #e5e7eb;font-size:13px; }
-    .row:last-child { border-bottom:0; }
-    .row span:first-child { color:#6b7280; }
-    .row span:last-child { font-weight:bold;text-align:right; }
-    button { width:100%;border:0;border-radius:8px;padding:14px;background:var(--accent);color:white;
-      font-weight:bold;font-size:15px;cursor:pointer; }
-    .progress { height:8px;margin:16px 0 8px;border-radius:999px;background:#edf0f4;overflow:hidden;display:none; }
-    .bar { height:100%;width:0;background:var(--danger);transition:width .12s linear; }
-    .time { display:none;color:var(--danger);font-weight:bold;font-size:18px;margin-top:10px; }
+    :root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#020406;color:#d8e4df;font:15px/1.5 ui-monospace,Consolas,monospace;overflow:hidden}.demo{position:fixed;right:8px;bottom:6px;z-index:20;color:#58645f;font:8px Arial,sans-serif;opacity:.45}.wrap{min-height:100vh;padding:clamp(18px,4vw,42px);background:radial-gradient(circle at 20% 20%,#08241655,transparent 35%),#020406}.top{display:flex;justify-content:space-between;border-bottom:1px solid #143624;padding-bottom:12px;color:#57df84;font-size:12px}.online{color:#ff5569}.alert{margin:clamp(30px,8vh,85px) auto 0;max-width:900px}.eyebrow{color:#ff5569;letter-spacing:.16em;font-size:12px}h1{margin:12px 0 8px;font-size:clamp(25px,5vw,48px)}.copy{color:#82968b}#terminal{height:260px;margin-top:28px;padding:16px;border:1px solid #183829;border-radius:6px;background:#030806dd;overflow:hidden;box-shadow:0 0 35px #00ff6522}.line{min-height:22px;color:#91a69a}.line.ok{color:#68df8a}.line.bad{color:#ff6a7d}.meter{margin-top:18px;height:10px;border:1px solid #183829;border-radius:99px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#35bd68,#ff5569);box-shadow:0 0 16px #53ff8e;transition:width .12s linear}.percent{float:right;margin-top:7px;color:#688175;font-size:12px}.start{margin-top:28px;border:1px solid #4fe080;border-radius:4px;background:#092312;color:#79f5a3;padding:12px 18px;font:700 14px Arial,sans-serif;cursor:pointer}.start:disabled{opacity:.5}#reveal{position:fixed;z-index:10;inset:0;display:none;place-items:center;text-align:center;background:#000;padding:20px}#reveal.show{display:grid}.reveal-box h2{margin:0;color:#ff4d67;font:900 clamp(38px,9vw,82px)/1 Arial,sans-serif} .reveal-box p{font:20px Arial,sans-serif;color:#e5e7eb}.reveal-box small{display:block;margin-top:12px;color:#8e9aa7;font:14px Arial,sans-serif}.reveal-box button{margin-top:22px;border:0;border-radius:6px;padding:12px 18px;background:#f4f4f5;color:#111;font-weight:bold;cursor:pointer}@media(max-width:600px){#terminal{height:230px}.top span:last-child{display:none}}@media(prefers-reduced-motion:reduce){.fill{transition:none}}
   </style>
 </head>
 <body>
-  <main class="card">
-    <div class="topbar"><strong>CENTRAL DE SEGURANÇA</strong><span class="demo">SIMULAÇÃO</span></div>
-    <section class="content" id="content">
-      <div class="icon">🛡️</div>
-      <h1>Verificação de atividade suspeita</h1>
-      <p>Nosso sistema detectou uma tentativa de sincronização em um dispositivo desconhecido. Esta página é apenas uma demonstração fictícia.</p>
-      <div class="panel">
-        <div class="row"><span>Protocolo</span><span>CSA-2026-8849</span></div>
-        <div class="row"><span>Nível</span><span>Atividade incomum</span></div>
-        <div class="row"><span>Status</span><span id="status">Aguardando verificação</span></div>
-      </div>
-      <button id="action" type="button">Iniciar verificação</button>
-      <div class="progress" id="progress"><div class="bar" id="bar"></div></div>
-      <div class="time" id="time">Tempo restante: <span id="seconds">15</span>s</div>
-    </section>
-  </main>
-
+  <span class="demo">DEMO</span>
+  <div class="wrap">
+    <div class="top"><span>HAU7S_TERMINAL // REMOTE_NODE</span><span>STATUS: <b class="online">CONNECTION ALERT</b></span></div>
+    <main class="alert">
+      <div class="eyebrow">[ ACESSO NÃO AUTORIZADO ]</div>
+      <h1>Infiltração em progresso</h1>
+      <p class="copy">Extração visual do dispositivo — aguardando comando final</p>
+      <div id="terminal" aria-live="polite"><div class="line">&gt; Inicializando protocolo...</div></div>
+      <div class="meter"><div class="fill" id="fill"></div></div>
+      <span class="percent" id="percent">0%</span>
+      <button class="start" id="start">EXECUTAR SEQUÊNCIA</button>
+    </main>
+  </div>
+  <section id="reveal">
+    <div class="reveal-box">
+      <h2>CAIU NA DOS HAU7S</h2>
+      <p>Era apenas uma brincadeira! 😂</p>
+      <small>Nada foi hackeado, acessado ou alterado.</small>
+      <button type="button" onclick="location.reload()">VER DE NOVO</button>
+    </div>
+  </section>
   <script>
-    const action = document.getElementById('action');
-    action.addEventListener('click', () => {
-      action.disabled = true;
-      action.textContent = 'Verificando... aguarde';
-      document.getElementById('status').textContent = 'Verificação em andamento';
-      document.getElementById('progress').style.display = 'block';
-      document.getElementById('time').style.display = 'block';
-
-      let progress = 0;
-      let seconds = 15;
-      const bar = document.getElementById('bar');
-      const secondsSpan = document.getElementById('seconds');
-
-      const progressTimer = setInterval(() => {
-        progress = Math.min(progress + 2, 100);
-        bar.style.width = progress + '%';
-      }, 120);
-
-      const countdown = setInterval(() => {
-        seconds--;
-        secondsSpan.textContent = seconds;
-        if (seconds <= 0) {
-          clearInterval(progressTimer);
-          clearInterval(countdown);
-          document.getElementById('content').innerHTML = `
-            <div class="icon">😅</div>
-            <h1>CAIU NA DOS RAU7S</h1>
-            <p>Fica tranquilo: nada foi transferido, bloqueado ou alterado. Esta foi uma brincadeira fictícia!</p>
-            <button type="button" onclick="location.reload()">Jogar novamente</button>
-          `;
-        }
-      }, 1000);
-    });
+    const start=document.getElementById('start'),terminal=document.getElementById('terminal'),fill=document.getElementById('fill'),percent=document.getElementById('percent'),reveal=document.getElementById('reveal');
+    const logs=['&gt; Iniciando bypass visual...','&gt; Rastreando endereço virtual...','&gt; Conectando ao terminal remoto...','&gt; Capturando metadados do sistema...','&gt; Pacote 8049 enviado...','&gt; Desativando proteção...','&gt; Extração quase concluída...','&gt; Gerando tela final...'];
+    start.onclick=()=>{start.disabled=true;terminal.innerHTML='';let value=0,step=0;const timer=setInterval(()=>{value=Math.min(100,value+2);fill.style.width=value+'%';percent.textContent=value+'%';if(value%12===0&&step<logs.length){const line=document.createElement('div');line.className='line '+(value>60&&step>4?'bad':'ok');line.textContent=logs[step++];terminal.appendChild(line)}if(value>=100){clearInterval(timer);setTimeout(()=>reveal.classList.add('show'),700)}},180)};
   </script>
 </body>
 </html>
