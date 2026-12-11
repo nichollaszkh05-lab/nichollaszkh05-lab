@@ -3,94 +3,287 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GOLPE HAU7S — Painel demonstrativo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>FREE FIRE BLOCKS</title>
 <style>
-:root{--bg:#090909;--panel:#141414;--line:#292929;--red:#d91f32;--muted:#9b9b9b;--white:#f4f4f4}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--white);font:15px Arial,sans-serif}
-header{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px}
-.logo{font-weight:900;letter-spacing:1.4px;font-size:19px}
-.logo span{color:var(--red)}
-.status{font-size:11px;color:#ff8994;border:1px solid #69232c;padding:7px 10px;border-radius:5px}
-main{max-width:1120px;margin:36px auto;padding:0 22px}
-.top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:26px}
-.kicker{color:var(--red);font-size:11px;font-weight:bold;letter-spacing:2px;text-transform:uppercase}
-h1{font-size:32px;margin:7px 0}
-.muted{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
-.metric-label{color:var(--muted);font-size:12px}
-.metric{font-size:27px;font-weight:700;margin-top:9px}
-.metric small{font-size:12px;color:#999;font-weight:400}
-.section{margin-top:22px}
-.section h2{font-size:17px;margin:0 0 14px}
-.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.action{border:1px solid var(--line);background:#101010;border-radius:8px;padding:17px}
-.action b{display:block;margin-bottom:6px}
-.action p{color:var(--muted);font-size:13px;margin:0 0 14px;line-height:1.5}
-button{background:var(--red);border:0;color:white;border-radius:5px;padding:10px 13px;font-weight:bold;cursor:pointer}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line)}
-th{color:var(--muted);font-weight:normal}
-.tag{font-size:11px;color:#ff9aa4;background:#35151a;padding:5px 8px;border-radius:4px}
-.notice{margin-top:20px;border-left:3px solid var(--red);background:#171113;padding:13px 16px;color:#c9c0c1;font-size:12px;line-height:1.5}
-footer{text-align:center;color:#666;font-size:11px;padding:30px 20px}
-@media(max-width:700px){
-.top{align-items:flex-start;flex-direction:column}
-.grid,.actions{grid-template-columns:1fr}
-main{margin-top:26px}
-h1{font-size:27px}
-.table-wrap{overflow-x:auto}
-}
+body{margin:0;overflow:hidden;background:#87a9bd;font-family:Arial;color:white}
+canvas{display:block}
+#hud{position:fixed;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none;font-weight:bold;text-shadow:1px 2px 4px black}
+.panel{background:#101b2ccc;padding:10px 14px;border-radius:10px}
+#menu{position:fixed;inset:0;background:linear-gradient(#172a3c,#304b48);display:grid;place-content:center;text-align:center;z-index:5}
+h1{font-size:38px;color:#ffc72c;text-shadow:3px 3px #813d20}
+button{border:0;border-radius:10px;padding:14px 22px;background:#ffc72c;font-weight:bold;font-size:17px}
+#controls{position:fixed;bottom:18px;left:12px;right:12px;display:none;justify-content:space-between}
+.pad{display:grid;grid-template-columns:48px 48px 48px;gap:5px}
+.pad button{padding:8px;background:#ffffffbb}
+.fire{border-radius:50%;width:70px;height:70px}
 </style>
 </head>
 <body>
-<header>
-<div class="logo">GOLPE <span>HAU7S</span></div>
-<div class="status">AMBIENTE DEMONSTRATIVO</div>
-</header>
-<main>
-<div class="top">
+<div id="menu">
+<h1>FREE FIRE<br>BLOCKS</h1>
+<p>BATTLE ROYALE 3D</p>
+<p>Explore o mapa e sobreviva!</p>
+<button onclick="start()">JOGAR</button>
+</div>
+<div id="hud">
+<div class="panel">❤️ <span id="hp">100</span></div>
+<div class="panel">👥 <span id="count">6</span></div>
+<div class="panel">🔫 <span id="ammo">30</span></div>
+</div>
+<div id="controls">
+<div class="pad">
+<button data-k="w">▲</button><button data-k="w">▲</button><button data-k="w">▲</button>
+<button data-k="a">◀</button><button data-k="s">▼</button><button data-k="d">▶</button>
+</div>
 <div>
-<div class="kicker">Visão geral</div>
-<h1>Painel de operações</h1>
-<div class="muted">Central de demonstração • Dados fictícios</div>
+<button onclick="jump()" style="margin-right:8px">PULAR</button>
+<button class="fire" onclick="shoot()">🔥</button>
 </div>
-<div class="muted" id="date"></div>
 </div>
-<div class="grid">
-<div class="panel"><div class="metric-label">Registros de exemplo</div><div class="metric">128 <small>itens fictícios</small></div></div>
-<div class="panel"><div class="metric-label">Atividades demonstrativas</div><div class="metric">24 <small>neste mês</small></div></div>
-<div class="panel"><div class="metric-label">Alertas de segurança</div><div class="metric">03 <small>para revisão</small></div></div>
-</div>
-<section class="section">
-<h2>Acesso rápido</h2>
-<div class="actions">
-<div class="action"><b>Relatórios de exemplo</b><p>Consulte registros fictícios para visualizar o funcionamento do painel.</p><button onclick="showDemo('Relatórios de exemplo')">Abrir relatório</button></div>
-<div class="action"><b>Central de alertas</b><p>Veja avisos fictícios sobre segurança e prevenção de fraudes.</p><button onclick="showDemo('Central de alertas')">Ver alertas</button></div>
-<div class="action"><b>Orientações</b><p>Boas práticas para reconhecer tentativas de fraude e proteger informações.</p><button onclick="showDemo('Orientações de segurança')">Consultar</button></div>
-</div>
-</section>
-<section class="section panel">
-<h2>Atividade recente — dados fictícios</h2>
-<div class="table-wrap"><table>
-<thead><tr><th>Identificação</th><th>Categoria</th><th>Data</th><th>Status</th></tr></thead>
-<tbody>
-<tr><td>DEMO-001</td><td>Verificação de segurança</td><td>11/12/2026</td><td><span class="tag">Concluído</span></td></tr>
-<tr><td>DEMO-002</td><td>Análise de link suspeito</td><td>10/12/2026</td><td><span class="tag">Em análise</span></td></tr>
-<tr><td>DEMO-003</td><td>Orientação preventiva</td><td>09/12/2026</td><td><span class="tag">Concluído</span></td></tr>
-</tbody>
-</table></div>
-</section>
-<div class="notice"><b>Nota:</b> esta interface usa somente informações fictícias para demonstração. Não realiza pagamentos, não recebe dados pessoais e não se conecta a bancos ou serviços externos.</div>
-</main>
-<footer>GOLPE HAU7S · Painel demonstrativo · Sem operações reais</footer>
-<script>
-document.getElementById('date').textContent=new Intl.DateTimeFormat('pt-BR',{dateStyle:'long'}).format(new Date());
-function showDemo(section){
-alert(section+'\n\nConteúdo demonstrativo. Nenhuma operação real será executada.');
+
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x9bc5d5);
+scene.fog=new THREE.Fog(0x9bc5d5,45,150);
+
+const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,300);
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.15;
+document.body.appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0xcceaff,0x526044,2));
+const sun=new THREE.DirectionalLight(0xffedcf,3);
+sun.position.set(-30,50,25);
+sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);
+scene.add(sun);
+
+const mat=(color,roughness=1)=>new THREE.MeshStandardMaterial({color,roughness});
+const grass=mat(0x647d49);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(250,250),grass);
+ground.rotation.x=-Math.PI/2;
+ground.receiveShadow=true;
+scene.add(ground);
+
+function box(x,y,z,w,h,d,color){
+const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(color));
+m.position.set(x,y,z);
+m.castShadow=true;m.receiveShadow=true;
+scene.add(m);return m;
 }
+
+function house(x,z){
+box(x,2,z,10,4,9,0xb69b78);
+box(x,4.5,z,11,1,10,0x743f35);
+box(x,1.2,z+4.56,1.7,2.4,.12,0x453b32);
+box(x-2.7,2.2,z+4.65,1.5,1.3,.15,0x86c2ce);
+box(x+2.7,2.2,z+4.65,1.5,1.3,.15,0x86c2ce);
+box(x,0.1,z,11,.2,10,0x8b7962);
+}
+
+function warehouse(x,z){
+box(x,3,z,19,6,15,0x747d80);
+box(x,6.3,z,20,.8,16,0x444f55);
+box(x,2,z+7.55,7,4,.2,0x343d42);
+box(x-6,2,z+7.55,4,4,.2,0x39494d);
+box(x+6,2,z+7.55,4,4,.2,0x39494d);
+for(let i=0;i<8;i++){
+box(x-9+i*2.5,3.1,z+7.7,.12,6,.15,0xabb4b5);
+}
+}
+
+function tree(x,z){
+const trunk=box(x,1,z,.6,2,.6,0x65432b);
+const leaves=box(x,3,z,3,3,3,0x426c38);
+}
+
+function createWorld(){
+house(-15,-15);
+house(15,-22);
+house(30,10);
+house(-35,15);
+house(0,35);
+warehouse(0,-48);
+warehouse(45,40);
+warehouse(-50,-45);
+
+for(let i=0;i<80;i++){
+let x=Math.random()*180-90;
+let z=Math.random()*180-90;
+if(Math.abs(x)<12&&Math.abs(z)<12)continue;
+tree(x,z);
+}
+for(let i=0;i<25;i++){
+box(Math.random()*130-65,.6,Math.random()*130-65,1.5,1.2,1.5,0x777e80);
+}
+}
+createWorld();
+
+function character(color){
+const g=new THREE.Group();
+const body=new THREE.Mesh(new THREE.BoxGeometry(.85,1.1,.5),mat(color));
+body.position.y=1.35;body.castShadow=true;g.add(body);
+const head=new THREE.Mesh(new THREE.BoxGeometry(.65,.65,.65),mat(0xd5a77c));
+head.position.y=2.25;head.castShadow=true;g.add(head);
+const legs=[];
+for(let x of [-.23,.23]){
+const leg=new THREE.Mesh(new THREE.BoxGeometry(.3,.8,.35),mat(0x303a48));
+leg.position.set(x,.4,0);g.add(leg);legs.push(leg);
+}
+const gun=new THREE.Mesh(new THREE.BoxGeometry(.18,.2,1),mat(0x242a2d));
+gun.position.set(.5,1.5,-.5);g.add(gun);
+g.userData.legs=legs;
+scene.add(g);return g;
+}
+
+let player,bots=[],bullets=[],playing=false,ammo=30,hp=100;
+const keys={};
+let velocity=0,turn=0,jumping=0;
+const clock=new THREE.Clock();
+
+function start(){
+document.querySelector('#menu').style.display='none';
+document.querySelector('#controls').style.display='flex';
+player=character(0x278bce);
+player.position.set(0,0,0);
+bots=[];
+for(let i=0;i<5;i++){
+let b=character([0xc8493e,0xb89a45,0x8c6ac0][i%3]);
+b.position.set(Math.random()*60-30,0,Math.random()*60-30);
+b.userData.hp=100;
+bots.push(b);
+}
+hp=100;ammo=30;playing=true;
+clock.start();
+}
+
+function jump(){if(playing&&jumping===0)jumping=.22}
+function shoot(){
+if(!playing||ammo<=0)return;
+ammo--;
+document.querySelector('#ammo').textContent=ammo;
+const origin=player.position.clone();
+origin.y+=1.5;
+const dir=new THREE.Vector3(0,0,-1);
+dir.applyQuaternion(player.quaternion);
+const bullet=new THREE.Mesh(new THREE.SphereGeometry(.12,8,8),mat(0xffd33d));
+bullet.position.copy(origin);
+scene.add(bullet);
+bullets.push({mesh:bullet,dir,life:0});
+}
+
+function update(dt){
+let forward=0,side=0;
+if(keys.w)forward++;
+if(keys.s)forward--;
+if(keys.a)side--;
+if(keys.d)side++;
+
+let moving=Math.hypot(forward,side)>0;
+if(moving){
+let angle=Math.atan2(side,forward);
+let target=angle;
+player.rotation.y=THREE.MathUtils.damp(player.rotation.y,target,.12,dt);
+const direction=new THREE.Vector3(side,0,-forward).normalize();
+direction.applyAxisAngle(new THREE.Vector3(0,1,0),player.rotation.y);
+player.position.addScaledVector(direction,7*dt);
+}
+player.position.x=THREE.MathUtils.clamp(player.position.x,-100,100);
+player.position.z=THREE.MathUtils.clamp(player.position.z,-100,100);
+
+if(jumping>0){
+player.position.y=Math.sin(jumping*Math.PI)*2;
+jumping-=dt;
+if(jumping<=0){jumping=0;player.position.y=0}
+}
+
+const offset=new THREE.Vector3(0,5,10);
+offset.applyQuaternion(player.quaternion);
+const desired=player.position.clone().add(offset);
+camera.position.lerp(desired,1-Math.pow(.001,dt));
+const look=player.position.clone().add(new THREE.Vector3(0,1.4,0));
+camera.lookAt(look);
+
+player.userData.legs.forEach((leg,i)=>{
+leg.rotation.x=moving?Math.sin(performance.now()*.012+i*Math.PI)*.7:0;
+});
+
+for(const b of bots){
+if(!b.visible)continue;
+const d=b.position.distanceTo(player.position);
+if(d<35){
+const dir=player.position.clone().sub(b.position).normalize();
+b.position.addScaledVector(dir,1.5*dt);
+b.lookAt(player.position);
+}
+}
+for(const b of bullets){
+b.mesh.position.addScaledVector(b.dir,35*dt);
+b.life+=dt;
+for(const enemy of bots){
+if(!enemy.visible)continue;
+if(b.mesh.position.distanceTo(enemy.position.clone().add(new THREE.Vector3(0,1,0)))<1.2){
+enemy.userData.hp-=50;
+if(enemy.userData.hp<=0)enemy.visible=false;
+b.life=10;
+}
+}
+}
+bullets=bullets.filter(b=>{
+if(b.life>2){scene.remove(b.mesh);return false}
+return true;
+});
+document.querySelector('#hp').textContent=Math.max(0,Math.floor(hp));
+document.querySelector('#count').textContent=bots.filter(b=>b.visible).length+1;
+}
+
+function animate(){
+requestAnimationFrame(animate);
+let dt=Math.min(clock.getDelta(),.04);
+if(playing)update(dt);
+renderer.render(scene,camera);
+}
+animate();
+
+onkeydown=e=>keys[e.key.toLowerCase()]=true;
+onkeyup=e=>keys[e.key.toLowerCase()]=false;
+document.querySelectorAll('[data-k]').forEach(button=>{
+const k=button.dataset.k;
+button.onpointerdown=e=>{e.preventDefault();keys[k]=true};
+button.onpointerup=button.onpointerleave=()=>keys[k]=false;
+});
+addEventListener('resize',()=>{
+camera.aspect=innerWidth/innerHeight;
+camera.updateProjectionMatrix();
+renderer.setSize(innerWidth,innerHeight);
+});
 </script>
 </body>
 </html>
+function start(){
+  document.querySelector('#menu').style.display='none';
+  document.querySelector('#controls').style.display='flex';
+  player=character(0x278bce);
+  player.position.set(0,0,0);
+  bots=[];
+  for(let i=0;i<5;i++){
+    let b=character(0xc8493e);
+    b.position.set(Math.random()*60-30,0,Math.random()*60-30);
+    b.userData.hp=100;
+    bots.push(b);
+  }
+  hp=100;
+  ammo=30;
+  playing=true;
+  clock.start();
+}
+window.start = start;
