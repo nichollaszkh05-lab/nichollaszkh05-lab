@@ -1,49 +1,96 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>★ SITE DOS RAU7S ★</title>
-  <style>
-    :root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#020406;color:#d8e4df;font:15px/1.5 ui-monospace,Consolas,monospace;overflow:hidden}.wrap{min-height:100vh;padding:clamp(18px,4vw,42px);background:radial-gradient(circle at 20% 20%,#08241655,transparent 35%),#020406}.top{display:flex;justify-content:space-between;border-bottom:1px solid #143624;padding-bottom:12px;color:#57df84;font-size:12px}.online{color:#ffcb55}.intro,.loading{margin:clamp(30px,8vh,85px) auto 0;max-width:900px}.intro{text-align:center;padding-top:5vh}.intro h1{font-size:clamp(40px,10vw,90px);color:#72ff9a;text-shadow:0 0 25px #20ff6655;margin:12px 0}.intro p,.copy{color:#82968b}.eyebrow{color:#ffcb55;letter-spacing:.16em;font-size:12px}h2{margin:12px 0 8px;font-size:clamp(25px,5vw,48px)}.panel{height:260px;margin-top:28px;padding:16px;border:1px solid #183829;border-radius:6px;background:#030806dd;overflow:hidden;box-shadow:0 0 35px #00ff6522}.line{min-height:25px;color:#91a69a}.line.ok{color:#68df8a}.meter{margin-top:18px;height:10px;border:1px solid #183829;border-radius:99px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#35bd68,#ffcb55);box-shadow:0 0 16px #53ff8e;transition:width .25s linear}.percent{float:right;margin-top:7px;color:#9eb4a6;font-size:12px}.button{margin-top:28px;border:1px solid #4fe080;border-radius:4px;background:#092312;color:#79f5a3;padding:12px 18px;font:700 14px Arial,sans-serif;cursor:pointer}.hidden{display:none!important}#reveal{position:fixed;z-index:10;inset:0;display:none;place-items:center;text-align:center;background:#000;padding:20px}#reveal.show{display:grid}.reveal-box h3{margin:0;color:#ffcb55;font:900 clamp(38px,9vw,82px)/1.1 Arial,sans-serif}.reveal-box p{font:20px Arial,sans-serif;color:#e5e7eb}.reveal-box small{display:block;margin-top:12px;color:#8e9aa7;font:14px Arial,sans-serif}.reveal-box button{margin-top:22px;border:0;border-radius:6px;padding:12px 18px;background:#f4f4f5;color:#111;font-weight:bold;cursor:pointer}.money{position:fixed;z-index:5;top:-60px;pointer-events:none;animation:fall linear forwards;filter:drop-shadow(0 3px 4px #0008)}@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(var(--spin));opacity:.15}}@media(max-width:600px){.panel{height:230px}.top span:last-child{display:none}}@media(prefers-reduced-motion:reduce){.fill{transition:none}.money{animation-duration:8s!important}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GOLPE HAU7S — Painel demonstrativo</title>
+<style>
+:root{--bg:#090909;--panel:#141414;--line:#292929;--red:#d91f32;--muted:#9b9b9b;--white:#f4f4f4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);font:15px Arial,sans-serif}
+header{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px}
+.logo{font-weight:900;letter-spacing:1.4px;font-size:19px}
+.logo span{color:var(--red)}
+.status{font-size:11px;color:#ff8994;border:1px solid #69232c;padding:7px 10px;border-radius:5px}
+main{max-width:1120px;margin:36px auto;padding:0 22px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:26px}
+.kicker{color:var(--red);font-size:11px;font-weight:bold;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:32px;margin:7px 0}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
+.metric-label{color:var(--muted);font-size:12px}
+.metric{font-size:27px;font-weight:700;margin-top:9px}
+.metric small{font-size:12px;color:#999;font-weight:400}
+.section{margin-top:22px}
+.section h2{font-size:17px;margin:0 0 14px}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.action{border:1px solid var(--line);background:#101010;border-radius:8px;padding:17px}
+.action b{display:block;margin-bottom:6px}
+.action p{color:var(--muted);font-size:13px;margin:0 0 14px;line-height:1.5}
+button{background:var(--red);border:0;color:white;border-radius:5px;padding:10px 13px;font-weight:bold;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:normal}
+.tag{font-size:11px;color:#ff9aa4;background:#35151a;padding:5px 8px;border-radius:4px}
+.notice{margin-top:20px;border-left:3px solid var(--red);background:#171113;padding:13px 16px;color:#c9c0c1;font-size:12px;line-height:1.5}
+footer{text-align:center;color:#666;font-size:11px;padding:30px 20px}
+@media(max-width:700px){
+.top{align-items:flex-start;flex-direction:column}
+.grid,.actions{grid-template-columns:1fr}
+main{margin-top:26px}
+h1{font-size:27px}
+.table-wrap{overflow-x:auto}
+}
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="top"><span>HAU7S_TERMINAL // REMOTE_NODE</span><span>STATUS: <b class="online">ONLINE</b></span></div>
-    <main class="intro" id="intro">
-      <div class="eyebrow">BEM-VINDO AO</div>
-      <h1>★ SITE DOS RAU7S ★</h1>
-      <p>Prepare-se para uma surpresa 🤑</p>
-      <button class="button" id="enter">ENTRAR NO SITE</button>
-    </main>
-    <main class="loading hidden" id="loading" aria-live="polite">
-      <div class="eyebrow">CARREGANDO</div>
-      <h2>PREPARANDO SUA EXPERIÊNCIA</h2>
-      <p class="copy">Só um instante...</p>
-      <div class="panel" id="terminal"><div class="line">&gt; Iniciando carregamento...</div></div>
-      <div class="meter"><div class="fill" id="fill"></div></div>
-      <span class="percent" id="percent">0%</span>
-    </main>
-  </div>
-  <section id="reveal">
-    <div class="reveal-box">
-      <h3>GOLPE DOS HAU7S 🤑💸</h3>
-      <p>Era apenas uma brincadeira! 😂</p>
-      <small>Nada foi hackeado, acessado ou alterado.</small>
-      <button type="button" onclick="location.reload()">VER DE NOVO</button>
-    </div>
-  </section>
-  <script>
-    const enter=document.getElementById('enter');
-    const loading=document.getElementById('loading');
-    const terminal=document.getElementById('terminal');
-    const fill=document.getElementById('fill');
-    const percent=document.getElementById('percent');
-    const reveal=document.getElementById('reveal');
-    const messages=['Contando as moedas 🪙','Preparando a chuva de dinheiro 💸','Organizando as notas 🤑','Dando brilho nas moedas ✨','Quase tudo pronto...','Finalizando os últimos detalhes'];
-    function makeMoney(){const el=document.createElement('span');el.className='money';el.textContent=Math.random()>.5?'💸':'🤑';el.style.left=Math.random()*100+'vw';el.style.fontSize=(24+Math.random()*24)+'px';el.style.setProperty('--drift',(Math.random()*180-90)+'px');el.style.setProperty('--spin',(Math.random()*500-250)+'deg');el.style.animationDuration=(4+Math.random()*4)+'s';document.body.appendChild(el);setTimeout(()=>el.remove(),8500)}
-    enter.addEventListener('click',()=>{document.getElementById('intro').classList.add('hidden');loading.classList.remove('hidden');makeMoney();const rain=setInterval(makeMoney,350);let step=0;const start=Date.now();const tick=setInterval(()=>{const elapsed=Date.now()-start;const value=Math.min(100,elapsed/30000*100);fill.style.width=value+'%';percent.textContent=Math.floor(value)+'%';const newStep=Math.min(messages.length-1,Math.floor(elapsed/4800));while(step<=newStep){if(step>0){const line=document.createElement('div');line.className='line '+(step===messages.length-1?'ok':'');line.textContent='> '+messages[step];terminal.appendChild(line)}step++}if(value>=100){clearInterval(tick);clearInterval(rain);setTimeout(()=>reveal.classList.add('show'),500)}},100)});
-  </script>
+<header>
+<div class="logo">GOLPE <span>HAU7S</span></div>
+<div class="status">AMBIENTE DEMONSTRATIVO</div>
+</header>
+<main>
+<div class="top">
+<div>
+<div class="kicker">Visão geral</div>
+<h1>Painel de operações</h1>
+<div class="muted">Central de demonstração • Dados fictícios</div>
+</div>
+<div class="muted" id="date"></div>
+</div>
+<div class="grid">
+<div class="panel"><div class="metric-label">Registros de exemplo</div><div class="metric">128 <small>itens fictícios</small></div></div>
+<div class="panel"><div class="metric-label">Atividades demonstrativas</div><div class="metric">24 <small>neste mês</small></div></div>
+<div class="panel"><div class="metric-label">Alertas de segurança</div><div class="metric">03 <small>para revisão</small></div></div>
+</div>
+<section class="section">
+<h2>Acesso rápido</h2>
+<div class="actions">
+<div class="action"><b>Relatórios de exemplo</b><p>Consulte registros fictícios para visualizar o funcionamento do painel.</p><button onclick="showDemo('Relatórios de exemplo')">Abrir relatório</button></div>
+<div class="action"><b>Central de alertas</b><p>Veja avisos fictícios sobre segurança e prevenção de fraudes.</p><button onclick="showDemo('Central de alertas')">Ver alertas</button></div>
+<div class="action"><b>Orientações</b><p>Boas práticas para reconhecer tentativas de fraude e proteger informações.</p><button onclick="showDemo('Orientações de segurança')">Consultar</button></div>
+</div>
+</section>
+<section class="section panel">
+<h2>Atividade recente — dados fictícios</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Identificação</th><th>Categoria</th><th>Data</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>DEMO-001</td><td>Verificação de segurança</td><td>11/12/2026</td><td><span class="tag">Concluído</span></td></tr>
+<tr><td>DEMO-002</td><td>Análise de link suspeito</td><td>10/12/2026</td><td><span class="tag">Em análise</span></td></tr>
+<tr><td>DEMO-003</td><td>Orientação preventiva</td><td>09/12/2026</td><td><span class="tag">Concluído</span></td></tr>
+</tbody>
+</table></div>
+</section>
+<div class="notice"><b>Nota:</b> esta interface usa somente informações fictícias para demonstração. Não realiza pagamentos, não recebe dados pessoais e não se conecta a bancos ou serviços externos.</div>
+</main>
+<footer>GOLPE HAU7S · Painel demonstrativo · Sem operações reais</footer>
+<script>
+document.getElementById('date').textContent=new Intl.DateTimeFormat('pt-BR',{dateStyle:'long'}).format(new Date());
+function showDemo(section){
+alert(section+'\n\nConteúdo demonstrativo. Nenhuma operação real será executada.');
+}
+</script>
 </body>
 </html>
